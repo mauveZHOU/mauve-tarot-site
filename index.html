@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>塔罗故事解读台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__shade"></div>
+      <nav class="topbar" aria-label="主导航">
+        <strong>塔罗故事解读台</strong>
+        <div class="topbar__actions">
+          <a href="#learn">学牌</a>
+          <a href="#reading">解读</a>
+        </div>
+      </nav>
+      <section class="hero__content">
+        <p class="eyebrow">用故事记住牌义，用问题照见当下</p>
+        <h1>把每一张塔罗牌，变成你能复述的故事。</h1>
+        <p>
+          线下抽牌后，在这里输入你的问题和牌面。系统会结合牌位、关键词、
+          情绪线索与行动建议，自动生成一段可继续追问的解读草稿。
+        </p>
+        <a class="primary-link" href="#reading">开始解读</a>
+      </section>
+    </header>
+
+    <main>
+      <section class="band intro-band" aria-label="功能入口">
+        <div class="metric">
+          <span>78</span>
+          <p>张牌可选</p>
+        </div>
+        <div class="metric">
+          <span>3</span>
+          <p>张基础牌阵</p>
+        </div>
+        <div class="metric">
+          <span>语音</span>
+          <p>问题输入</p>
+        </div>
+      </section>
+
+      <section id="learn" class="workspace learn-section">
+        <div class="section-heading">
+          <p class="eyebrow">Story Memory</p>
+          <h2>故事化学牌</h2>
+          <p>选择一张牌，先记住画面，再记住含义。故事比定义更容易回到脑子里。</p>
+        </div>
+
+        <div class="learn-grid">
+          <aside class="deck-panel" aria-label="塔罗牌列表">
+            <label for="cardSearch">搜索牌名或关键词</label>
+            <input id="cardSearch" type="search" placeholder="例如：愚者、恋人、权杖三" />
+            <div class="deck-list" id="deckList"></div>
+          </aside>
+
+          <article class="story-panel">
+            <div class="card-visual" id="learnVisual" aria-hidden="true">
+              <span id="learnGlyph">0</span>
+            </div>
+            <div>
+              <p class="eyebrow" id="learnArc">大阿尔卡那</p>
+              <h3 id="learnTitle">愚者 The Fool</h3>
+              <p class="story-text" id="learnStory"></p>
+              <dl class="meaning-list">
+                <div>
+                  <dt>正位</dt>
+                  <dd id="learnUpright"></dd>
+                </div>
+                <div>
+                  <dt>逆位</dt>
+                  <dd id="learnReversed"></dd>
+                </div>
+                <div>
+                  <dt>速记</dt>
+                  <dd id="learnMemory"></dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="reading" class="workspace reading-section">
+        <div class="section-heading">
+          <p class="eyebrow">Offline Draw, Online Reading</p>
+          <h2>线下抽牌后输入结果</h2>
+          <p>写下你的问题，填入抽到的牌。每次修改都会自动刷新解读。</p>
+        </div>
+
+        <div class="reading-grid">
+          <form class="question-panel" id="readingForm">
+            <label for="question">你的问题</label>
+            <div class="voice-row">
+              <textarea id="question" rows="5" placeholder="例如：我接下来三个月的事业发展重点是什么？"></textarea>
+              <button class="icon-button" id="voiceButton" type="button" aria-label="语音输入" title="语音输入">
+                <span aria-hidden="true">🎙</span>
+              </button>
+            </div>
+            <p class="voice-status" id="voiceStatus">支持 Chrome / Edge 的浏览器语音识别。</p>
+
+            <div class="spread-tabs" role="tablist" aria-label="牌阵">
+              <button type="button" class="spread-tab is-active" data-spread="single">单张</button>
+              <button type="button" class="spread-tab" data-spread="three">三张</button>
+              <button type="button" class="spread-tab" data-spread="choice">选择</button>
+            </div>
+
+            <div class="drawn-cards" id="drawnCards"></div>
+          </form>
+
+          <article class="result-panel" aria-live="polite">
+            <div class="result-header">
+              <p class="eyebrow">Reading Draft</p>
+              <button id="copyReading" type="button">复制</button>
+            </div>
+            <div id="readingResult"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>给学习和自我反思使用。重大医疗、法律、财务决定请以专业意见为准。</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
